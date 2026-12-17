@@ -213,8 +213,6 @@ if (carouselPrev && carouselNext && carouselTrack && carouselCards.length > 0) {
         startX = e.clientX;
         currentX = startX;
         dragDistance = 0;
-        startTranslate = -currentIndex * 100;
-        carouselTrack.style.transition = 'none';
         carouselTrack.style.cursor = 'grabbing';
         e.preventDefault();
     };
@@ -226,14 +224,7 @@ if (carouselPrev && carouselNext && carouselTrack && carouselCards.length > 0) {
         const deltaX = currentX - startX;
         dragDistance = Math.abs(deltaX);
 
-        if (dragDistance > DRAG_THRESHOLD) {
-            // Calculate drag percentage
-            const containerWidth = carouselTrack.offsetWidth / totalSlides;
-            const dragPercent = (deltaX / containerWidth) * 100;
-            const newTranslate = startTranslate + dragPercent;
 
-            carouselTrack.style.transform = `translateX(${newTranslate}%)`;
-        }
     };
 
     const handleMouseUp = (e) => {
@@ -375,7 +366,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe all cards and sections
-const animateElements = document.querySelectorAll('.nft-card, .work-card, .category-card, .feature-card');
+const animateElements = document.querySelectorAll('.work-card, .category-card, .feature-card');
 animateElements.forEach(element => {
     element.style.opacity = '0';
     element.style.transform = 'translateY(30px)';
